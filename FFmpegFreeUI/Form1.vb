@@ -1,4 +1,4 @@
-﻿Imports System.IO
+Imports System.IO
 Imports Sunny.UI
 
 Public Class Form1
@@ -17,6 +17,7 @@ Public Class Form1
 
     Public 选中项刷新信息计时器 As New Timer With {.Interval = 1000, .Enabled = False}
     Public 任务进度更新计时器 As New Timer With {.Interval = 1000, .Enabled = False}
+    Private 管理页面窗口 As 管理页面
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim 版本号 = String.Join(".", Application.ProductVersion.Split("."c).Take(3)).Split("+"c)(0)
@@ -277,4 +278,15 @@ Public Class Form1
         插件管理.由插件加载的自定义界面(Me.UiComboBox3.Text).Dock = DockStyle.Fill
         SetControlFont(用户设置.实例对象.字体, Panel24)
     End Sub
+
+    Protected Overrides Function ProcessCmdKey(ByRef msg As Message, keyData As Keys) As Boolean
+        If keyData = (Keys.Control Or Keys.Shift Or Keys.M) Then
+            If 管理页面窗口 Is Nothing OrElse 管理页面窗口.IsDisposed Then
+                管理页面窗口 = New 管理页面()
+            End If
+            显示窗体(管理页面窗口, Me)
+            Return True
+        End If
+        Return MyBase.ProcessCmdKey(msg, keyData)
+    End Function
 End Class
